@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use Semitexa\Demo\Application\Db\MySQL\Repository\DemoAnalyticsSnapshotRepository;
 use Semitexa\Demo\Application\Db\MySQL\Repository\DemoJobRunRepository;
-use Semitexa\Demo\Application\Service\Scheduler\DemoRetentionJob;
+use Semitexa\Demo\Application\Job\Scheduler\DemoRetentionJob;
 use Semitexa\Demo\Domain\Model\DemoJobRun;
 use Semitexa\Orm\Domain\Model\ConnectionConfig;
 use Semitexa\Orm\Application\Service\Uuid7;

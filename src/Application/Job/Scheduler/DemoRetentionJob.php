@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Semitexa\Demo\Application\Service\Scheduler;
+namespace Semitexa\Demo\Application\Job\Scheduler;
 
 use Semitexa\Core\Attribute\AsService;
 use Semitexa\Core\Attribute\Config;
