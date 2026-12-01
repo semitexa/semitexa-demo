@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace Semitexa\Demo\Application\Service\Scheduler;
+namespace Semitexa\Demo\Application\Job\Scheduler;
 
 use Semitexa\Core\Attribute\AsService;
 use Semitexa\Core\Attribute\InjectAsReadonly;
@@ -13,13 +13,13 @@ use Semitexa\Scheduler\Domain\Model\ScheduledJobContext;
 
 #[AsService]
 #[AsScheduledJob(
-    key: 'demo.conversion_calculator',
+    key: 'demo.top_products_ranker',
     // The six-field (seconds) expression this had never parsed, so the job
     // never ran. Every 15 minutes: each run writes rows nothing prunes.
     cronExpression: '*/15 * * * *',
     overlapPolicy: 'skip',
 )]
-final class DemoConversionCalculatorJob implements ScheduledJobInterface
+final class DemoTopProductsRankerJob implements ScheduledJobInterface
 {
     #[InjectAsReadonly]
     protected DemoAnalyticsAggregator $aggregator;
@@ -31,6 +31,6 @@ final class DemoConversionCalculatorJob implements ScheduledJobInterface
         }
 
         $tenantId = $context->payload['tenantId'] ?? 'acme';
-        $this->aggregator->recordSnapshot('conversions', $tenantId);
+        $this->aggregator->recordSnapshot('top_products', $tenantId);
     }
 }
