@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Linden Street Bakery</title>
+    {{ asset_head() }}
+    <link rel="stylesheet" href="{{ theme_skin_css() }}">
+    <style>
+        .landing { margin: 0; font-family: Georgia, serif; background: #faf6ef; color: #2b2118; }
+        .landing__main { max-width: 36rem; margin: 4rem auto; padding: 0 1rem; }
+        .landing__hours { padding-left: 1.2rem; }
+    </style>
+</head>
+<body class="landing">
+    <main class="landing__main">
+        <h1>Linden Street Bakery</h1>
+        <p>Sourdough, rye and cardamom buns, baked every morning from six.</p>
+        <ul class="landing__hours">
+            <li>Monday to Friday, 6:00 to 18:00</li>
+            <li>Saturday, 7:00 to 14:00</li>
+        </ul>
+        <p><a href="#order">Order for pick-up</a></p>
+    </main>
+</body>
+</html>
