@@ -27,7 +27,7 @@
         "semitexa/cache": "*",
         "semitexa/dev": "*",
         "semitexa/ledger": "*",
-        "semitexa/llm": "*",
+        "semitexa/llm": ">=2026.12.10.1734 || dev-master",
         "semitexa/mail": "*",
         "semitexa/scheduler": ">=2026.12.01.0453 || dev-master",
         "semitexa/project-graph": "*",
@@ -56,7 +56,7 @@
                 "semitexa/platform-ui": "2026.10.08.0620",
                 "semitexa/core": "2026.12.08.0801",
                 "semitexa/scheduler": "2026.12.01.0453",
-                "semitexa/llm": "next"
+                "semitexa/llm": "2026.12.10.1734"
             }
         }
     },
