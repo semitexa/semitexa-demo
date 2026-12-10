@@ -449,7 +449,7 @@ final class DemoCatalogService
         // llm
         'llm/overview' => ['title' => 'Overview', 'summary' => 'What `semitexa/llm` adds to the framework and how your project can expose its own CLI skills to the assistant.'],
         'llm/providers' => ['title' => 'Providers & Backends', 'summary' => 'Provider contracts, backend resolution, local vs remote Ollama, and the environment knobs that shape LLM runtime behavior.'],
-        'llm/skills' => ['title' => 'Adding Skills', 'summary' => 'How a console command becomes AI-executable through `#[AsAiSkill]`, metadata policy, and registry discovery.'],
+        'llm/skills' => ['title' => 'Adding Tools', 'summary' => 'How a console command becomes a tool an agent may call through `#[AsTool]`, MCP hints, and registry discovery.'],
         'llm/execution-flow' => ['title' => 'Execution Flow', 'summary' => 'How a user request becomes a planner decision, a reviewed skill proposal, and finally a real console execution.'],
 
         // testing
