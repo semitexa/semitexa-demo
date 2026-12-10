@@ -75,7 +75,7 @@ PHP,
                     [['text' => 'Build skill surface'], ['text' => 'SkillRegistry + ScopedSkillManifest', 'code' => true], ['text' => 'Collect the skills this surface may run and compress them into the planner prompt.']],
                     [['text' => 'Ask the provider'], ['text' => 'LlmProviderInterface + LlmRequest', 'code' => true], ['text' => 'Send system prompt, user message, and recent conversation history to the backend.']],
                     [['text' => 'Parse the decision'], ['text' => 'Planner + PlannerResponse', 'code' => true], ['text' => 'Accept only answer, ask, propose_skill, or refuse in structured JSON form.']],
-                    [['text' => 'Gate execution'], ['text' => 'AiConfirmationMode + SkillExecutor', 'code' => true], ['text' => 'Check confirmation needs, validate arguments, and reject anything outside the manifest.']],
+                    [['text' => 'Gate execution'], ['text' => 'confirmation + SkillExecutor', 'code' => true], ['text' => 'Check confirmation needs, validate arguments, and reject anything outside the manifest.']],
                     [['text' => 'Maintain context'], ['text' => 'ConversationSession', 'code' => true], ['text' => 'Keep a trimmed in-memory history so the assistant can continue the same operator conversation.']],
                 ],
             ])

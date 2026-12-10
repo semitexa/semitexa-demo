@@ -29,7 +29,7 @@ final class LlmOverviewHandler implements TypedHandlerInterface
             relatedSlugs: [],
             fallbackTitle: 'LLM Module Overview',
             fallbackSummary: 'What `semitexa/llm` adds to the framework and how your project can expose its own CLI skills to the assistant.',
-            fallbackHighlights: ['#[AsAiSkill]', 'custom skills', 'SkillManifest', 'policy-aware execution'],
+            fallbackHighlights: ['#[AsTool]', 'custom tools', 'SkillManifest', 'policy-aware execution'],
             pageTitleSuffix: ' | Semitexa Demo',
             sectionLabel: 'LLM Module',
         );
@@ -41,17 +41,17 @@ final class LlmOverviewHandler implements TypedHandlerInterface
                 'summary' => 'The point of `semitexa/llm` is not only to ship one assistant command. The point is to let each project expose its own safe command surface to the assistant through explicit skill metadata.',
                 'pillars' => [
                     ['title' => 'Your commands stay primary.', 'summary' => 'A skill starts as an ordinary Semitexa console command owned by your project or package.'],
-                    ['title' => 'Metadata makes it usable.', 'summary' => '`#[AsAiSkill]` adds summary, use/avoid guidance, confirmation mode, and argument policy.'],
+                    ['title' => 'Metadata makes it usable.', 'summary' => '`#[AsTool]` adds summary, use/avoid guidance, MCP hints, confirmation mode, and argument policy.'],
                     ['title' => 'The manifest stays reviewable.', 'summary' => 'Only the commands you expose become part of the skill manifest the assistant may use.'],
                 ],
                 'commands' => [
                     ['name' => '#[AsCommand(...)]', 'purpose' => 'Define the real console command first.', 'value' => 'The assistant extends your CLI; it does not replace it with a second hidden automation layer.'],
-                    ['name' => '#[AsAiSkill(...)]', 'purpose' => 'Attach AI metadata to the command you want to expose.', 'value' => 'This is where you define risk, confirmation, exposed arguments, and usage guidance.'],
-                    ['name' => 'bin/semitexa ai:skills --json', 'purpose' => 'Verify what the assistant can actually see.', 'value' => 'Treat the manifest as the review surface for your project-specific skills.'],
+                    ['name' => '#[AsTool(...)]', 'purpose' => 'Attach agent metadata to the command you want to expose.', 'value' => 'This is where you define the hints (read-only, destructive, idempotent), confirmation, exposed arguments, and usage guidance.'],
+                    ['name' => 'bin/semitexa ai:tools --json', 'purpose' => 'Verify what an agent can actually see.', 'value' => 'Treat the tool list as the review surface for your project-specific tools.'],
                 ],
                 'snippets' => [
-                    ['label' => 'Minimal custom skill', 'code' => "#[AsCommand(name: 'reports:rebuild')]\n#[AsAiSkill(summary: 'Rebuild reporting snapshots', argumentPolicy: 'allowlisted')]\nfinal class RebuildReportsCommand extends Command {}"],
-                    ['label' => 'Review the exposed manifest', 'code' => "bin/semitexa ai:skills --json"],
+                    ['label' => 'Minimal custom tool', 'code' => "#[AsCommand(name: 'reports:rebuild')]\n#[AsTool(summary: 'Rebuild reporting snapshots', destructive: false, idempotent: true)]\nfinal class RebuildReportsCommand extends Command {}"],
+                    ['label' => 'Review the exposed tools', 'code' => "bin/semitexa ai:tools --json"],
                 ],
             ])
             ->withL2ContentTemplate('@project-layouts-semitexa-demo/components/previews/checklist-panel.html.twig', [
