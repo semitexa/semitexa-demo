@@ -50,7 +50,7 @@ final class LlmOverviewHandler implements TypedHandlerInterface
                     ['name' => 'bin/semitexa ai:tools --json', 'purpose' => 'Verify what an agent can actually see.', 'value' => 'Treat the tool list as the review surface for your project-specific tools.'],
                 ],
                 'snippets' => [
-                    ['label' => 'Minimal custom tool', 'code' => "#[AsCommand(name: 'reports:rebuild')]\n#[AsTool(summary: 'Rebuild reporting snapshots', destructive: false, idempotent: true)]\nfinal class RebuildReportsCommand extends Command {}"],
+                    ['label' => 'Minimal custom tool', 'code' => "#[AsCommand(name: 'reports:rebuild')]\n#[AsTool(summary: 'Rebuild reporting snapshots', idempotent: true)]\nfinal class RebuildReportsCommand extends Command {}"],
                     ['label' => 'Review the exposed tools', 'code' => "bin/semitexa ai:tools --json"],
                 ],
             ])

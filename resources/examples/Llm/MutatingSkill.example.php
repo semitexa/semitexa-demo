@@ -14,7 +14,8 @@ use Symfony\Component\Console\Command\Command;
     summary: 'Clear stale cache after template or configuration changes.',
     useWhen: 'User asks to flush cache or fix stale rendered output.',
     avoidWhen: 'User asks to rebuild containers or restart Docker.',
-    destructive: false,
+    // it deletes compiled templates: destructive, but a second clear changes nothing more
+    destructive: true,
     idempotent: true,
     openWorld: false,
     confirmation: ToolConfirmation::Always,

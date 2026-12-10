@@ -55,7 +55,8 @@
                 "semitexa/ssr": "2026.10.17.0511",
                 "semitexa/platform-ui": "2026.10.08.0620",
                 "semitexa/core": "2026.12.08.0801",
-                "semitexa/scheduler": "2026.12.01.0453"
+                "semitexa/scheduler": "2026.12.01.0453",
+                "semitexa/llm": "next"
             }
         }
     },
