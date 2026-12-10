@@ -64,7 +64,7 @@ PHP,
                     [['text' => 'Read-only inspect tool'], ['text' => 'readOnly: true + confirmation never + expose `--json`', 'code' => true], ['text' => 'Safe introspection commands like DI inspection, diagnostics, listings, or status checks.']],
                     [['text' => 'Mutating maintenance tool'], ['text' => 'destructive / idempotent hints + confirmation always + narrow allowlist', 'code' => true], ['text' => 'Operations like cache clear, reindex, snapshot rebuild, or queue maintenance.']],
                     [['text' => 'Env-controlled tool'], ['text' => "allowed: 'env::AI_ENABLE_*::false'", 'code' => true], ['text' => 'Commands you want available only in selected environments or temporary rollout windows.']],
-                    [['text' => 'Review pass'], ['text' => 'bin/semitexa ai:tools --json', 'code' => true], ['text' => 'Use the tool list as the final review surface before you trust an agent with the new tool.']],
+                    [['text' => 'Review pass'], ['text' => 'ai:tools --json, then ai:skills --json', 'code' => true], ['text' => 'The first lists every tool; the second is what the assistant can actually plan with. A tool in the first and not the second (an object-valued input, the wrong surface) is one the assistant never proposes.']],
                 ],
             ])
             ->withL2ContentTemplate('@project-layouts-semitexa-demo/components/previews/checklist-panel.html.twig', [
@@ -76,7 +76,7 @@ PHP,
                     'Set `readOnly`, `destructive`, `idempotent` and `confirmation` honestly. The defaults are pessimistic: a tool that says nothing is taken to destroy things.',
                     'Expose only the options an agent should really touch: the argument policy is allowlisted by default.',
                     'Use `.env` gating for commands that should not be globally visible all the time.',
-                    'After adding a tool, inspect `ai:tools --json` before trusting an agent to use it.',
+                    'After adding a tool, check it in `ai:tools --json` and in the assistant\'s manifest, `ai:skills --json`, before trusting the assistant to use it.',
                 ],
             ]);
     }

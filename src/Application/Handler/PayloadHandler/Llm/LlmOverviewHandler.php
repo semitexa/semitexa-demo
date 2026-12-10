@@ -47,11 +47,12 @@ final class LlmOverviewHandler implements TypedHandlerInterface
                 'commands' => [
                     ['name' => '#[AsCommand(...)]', 'purpose' => 'Define the real console command first.', 'value' => 'The assistant extends your CLI; it does not replace it with a second hidden automation layer.'],
                     ['name' => '#[AsTool(...)]', 'purpose' => 'Attach agent metadata to the command you want to expose.', 'value' => 'This is where you define the hints (read-only, destructive, idempotent), confirmation, exposed arguments, and usage guidance.'],
-                    ['name' => 'bin/semitexa ai:tools --json', 'purpose' => 'Verify what an agent can actually see.', 'value' => 'Treat the tool list as the review surface for your project-specific tools.'],
+                    ['name' => 'bin/semitexa ai:tools --json', 'purpose' => 'See every tool the project declares.', 'value' => 'The inventory: surfaces, MCP hints and confirmation for each tool.'],
+                    ['name' => 'bin/semitexa ai:skills --json', 'purpose' => 'Verify what the assistant can actually plan with.', 'value' => 'The assistant\'s manifest: a tool missing here (an object-valued input, the wrong surface) is one the assistant never proposes.'],
                 ],
                 'snippets' => [
                     ['label' => 'Minimal custom tool', 'code' => "#[AsCommand(name: 'reports:rebuild')]\n#[AsTool(summary: 'Rebuild reporting snapshots', idempotent: true)]\nfinal class RebuildReportsCommand extends Command {}"],
-                    ['label' => 'Review the exposed tools', 'code' => "bin/semitexa ai:tools --json"],
+                    ['label' => 'Review what the assistant sees', 'code' => "bin/semitexa ai:tools --json   # every tool\nbin/semitexa ai:skills --json  # the assistant's manifest"],
                 ],
             ])
             ->withL2ContentTemplate('@project-layouts-semitexa-demo/components/previews/checklist-panel.html.twig', [
